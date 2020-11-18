@@ -46,3 +46,26 @@
 **destroy-method / implements DisposableBean**: specifies a method that is called just before a bean is removed from the container <br />
 **default-init-method**: specifies a method that is to be called on every bean immediately upon instantiation <br />
 **default-destroy-method**: specifies a method that is called just before every bean is removed from the container <br />
+
+## Spring Bean Post Processors
+Implement after the Spring container finishes instantiating, configuring and initializing a bean by plugging in one or more BeanPostProcessor implementations:
+* Own Instantiation Logic
+* Dependency Resolution Logic
+* Custom Logic
+<br />
+An ApplicationContext automatically detects any beans that are defined with the implementation of the BeanPostProcessor interface and registers these beans as postprocessors, to be then called appropriately by the container upon bean creation. <br />
+You can configure multiple BeanPostProcessor interfaces and you can control the order in which these BeanPostProcessor interfaces execute by setting the order property provided the BeanPostProcessor implements the Ordered interface.
+
+## Spring Bean Definition Inheritance
+Bean definition can contains configuration information:
+* Constructor Arguments
+* Property Values
+* Container Specific Information
+* Initialization Method
+* Static Factory Method Name
+<br />
+A child bean definition inherits configuration data from a parent definition. The child definition can override some values, or add others, as needed.<br />
+When you use XML-based configuration metadata, you indicate a child bean definition by using the parent attribute, specifying the parent bean as the value of this attribute.
+
+## Spring Bean Definition Template
+You can create a Bean definition template, which can be used by other child bean definitions without putting much effort. While defining a Bean Definition Template, you should not specify the class attribute and should specify abstract attribute and should specify the abstract attribute with a value of true.
